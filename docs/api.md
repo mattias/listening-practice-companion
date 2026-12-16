@@ -47,7 +47,7 @@ The id is a hash of the list: send the same list again and the same id comes bac
 {"id": "...", "state": "queued | writing | speaking | done | failed", "error": "", "total": 6, "done": 4,
  "items": [{"id": "...", "text": "今日、薬を飲む。", "spoken": "今日、くすりょ飲む。", "forced": true,
             "translation": "...", "target": "i_wo", "phenomena": ["i_wo", "devoice_mid"], "matches": ["薬を"],
-            "audio_ready": true, "voice": "male_calm", "seconds": 2.3}]}
+            "audio_ready": true, "voice": "male", "seconds": 2.3}]}
 ```
 
 `text` is what is written and shown, `spoken` is what the voice was given. `phenomena` lists everything found in the

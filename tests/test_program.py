@@ -28,7 +28,16 @@ def test_service_settings_carry_the_voices_and_the_model(tmp_path):
     cfg = {**config.DEFAULTS, "TOKEN": "t", "IRODORI_URL": "http://127.0.0.1:9000", "LLM_MODEL": "m"}
     s = config.service_config(cfg)
     assert s["SERVER_URL"] == "http://127.0.0.1:9000" and s["LLM_MODEL"] == "m" and s["TOKEN"] == "t"
-    assert set(s["VOICES"]) == {"female_calm", "female_bright", "female_cool", "male_calm", "male_young", "male_deep"}
+    assert set(s["VOICES"]) == {"female", "male"}
+
+
+def test_the_old_saved_voices_are_replaced_and_own_voices_are_kept(tmp_path):
+    path = str(tmp_path / "config.json")
+    config.save({"TOKEN": "t", "VOICES": config.OLD_DEFAULT_VOICES}, path)
+    assert set(config.load(path)["VOICES"]) == {"female", "male"}
+    own = {"female_calm": {"gender": "f", "voice": "female_calm"}}
+    config.save({"TOKEN": "t", "VOICES": own}, path)
+    assert config.load(path)["VOICES"] == own
 
 
 def test_voice_server_address_helpers():

@@ -27,15 +27,6 @@ EMOTION_RULES = [
     ("happy", re.compile(r"やった|嬉し|うれし|楽しい|楽しみ|ありがとう|大好き|最高|わーい|よかった|素敵")),
 ]
 
-PREFERRED = {
-    "happy": ("female_bright", "male_young"),
-    "joking": ("female_bright", "male_young"),
-    "angry": ("female_cool", "male_deep"),
-    "sad": ("female_calm", "male_calm"),
-    "whisper": ("female_calm", "male_calm"),
-}
-
-
 def _hash(s):
     return zlib.crc32(s.encode("utf-8"))
 
@@ -59,13 +50,8 @@ def rule_emotion(text):
 
 def pick_voice(voices, gender, emotion, key):
     pool = [k for k, v in voices.items() if gender is None or v["gender"] == gender]
-    cands = pool
-    pref = PREFERRED.get(emotion)
-    if pref:
-        p = [k for k in pool if k in pref]
-        if p and _hash(key) % 3 != 0:
-            cands = p
-    return cands[_hash(key + "v") % len(cands)]
+    pool = pool or list(voices)  # no voice of that gender in the settings: use the ones there are
+    return pool[_hash(key + "v") % len(pool)]
 
 
 def make_plan(cfg, text, key):

@@ -6,15 +6,17 @@ import sys
 
 APP_DIR_NAME = "ListeningPracticeCompanion"
 
-# The six voices the Irodori server has when it is set up with the Irodori Audio Anki add-on (or by hand with the
-# voice files from that add-on). The names must match the files in the server's voices folder.
+# The two voices the Irodori server has when it is set up with the Irodori Audio Anki add-on 1.4.0 or newer (or by
+# hand with the voice files from that add-on). The names must match the files in the server's voices folder.
 DEFAULT_VOICES = {
-    "female_calm": {"gender": "f", "voice": "female_calm"},
-    "female_bright": {"gender": "f", "voice": "female_bright"},
-    "female_cool": {"gender": "f", "voice": "female_cool"},
-    "male_calm": {"gender": "m", "voice": "male_calm"},
-    "male_young": {"gender": "m", "voice": "male_young"},
-    "male_deep": {"gender": "m", "voice": "male_deep"},
+    "female": {"gender": "f", "voice": "female"},
+    "male": {"gender": "m", "voice": "male"},
+}
+# What version 1.0 saved in the settings file. Unchanged, it is replaced by the voices above.
+OLD_DEFAULT_VOICES = {
+    f"{g}_{kind}": {"gender": g[0], "voice": f"{g}_{kind}"}
+    for g, kinds in (("female", ("calm", "bright", "cool")), ("male", ("calm", "young", "deep")))
+    for kind in kinds
 }
 
 DEFAULTS = {
@@ -80,6 +82,10 @@ def load(path=None):
             cfg.update(json.load(f))
     except (OSError, ValueError):
         pass
+    if cfg["VOICES"] == OLD_DEFAULT_VOICES:
+        cfg["VOICES"] = json.loads(json.dumps(DEFAULT_VOICES))
+        if cfg["TOKEN"]:
+            save(cfg, path)
     if not cfg["TOKEN"]:
         cfg["TOKEN"] = new_token()
         save(cfg, path)

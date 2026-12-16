@@ -33,9 +33,9 @@ Everything stays on your own network. Nothing is sent anywhere unless you choose
 
 ### 1. The voice server (Irodori)
 
-The easy way: in Anki, install the *Irodori Audio* add-on (AnkiWeb code `2078760911`), restart Anki, and choose **Tools > Irodori Audio > Set up local server**. It installs everything (about 8 GB) and the six voices the Companion uses. You do not need to keep Anki open afterwards: the Companion starts the server by itself when it is installed that way.
+The easy way: in Anki, install the *Irodori Audio* add-on (AnkiWeb code `2078760911`), restart Anki, and choose **Tools > Irodori Audio > Set up local server**. It installs everything (about 8 GB) and the two voices the Companion uses (add-on version 1.4.0 or newer). You do not need to keep Anki open afterwards: the Companion starts the server by itself when it is installed that way.
 
-If you already run an Irodori-TTS server, or set it up by hand, that works too: it needs the six voices `female_calm`, `female_bright`, `female_cool`, `male_calm`, `male_young` and `male_deep` in its `voices` folder (the add-on has the files). Put its address in the Companion (default `http://127.0.0.1:8088`).
+If you already run an Irodori-TTS server, or set it up by hand, that works too: it needs the two voices `female` and `male` in its `voices` folder (the add-on has the files). Put its address in the Companion (default `http://127.0.0.1:8088`).
 
 ### 2. The language model
 
